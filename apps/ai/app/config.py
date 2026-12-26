@@ -50,9 +50,9 @@ def _env_files() -> tuple[Path, ...]:
     over the root ``.env``. Process environment variables still win over both.
     """
     service_dir = Path(__file__).resolve().parents[1]
-    root_env = service_dir.parents[1] / ".env"
+    ancestors = [parent / ".env" for parent in service_dir.parents]
     local_env = service_dir / ".env"
-    return tuple(path for path in (root_env, local_env) if path.exists())
+    return tuple(path for path in (*ancestors, local_env) if path.exists())
 
 
 class Settings(BaseSettings):
