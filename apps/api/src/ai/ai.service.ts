@@ -35,7 +35,9 @@ export class AiService {
   ) {}
 
   private baseUrl(): string | null {
-    return this.config.get<string>('AI_SERVICE_URL') ?? null;
+    const value = this.config.get<string>('AI_SERVICE_URL')?.trim();
+    if (!value) return null;
+    return /^https?:\/\//i.test(value) ? value : `http://${value}`;
   }
 
   async status(user: AuthenticatedUser) {

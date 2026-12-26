@@ -1,0 +1,72 @@
+# Blueprint de Render para la API NestJS, el servicio de IA y Redis.
+# La web (Next.js) se despliega en Vercel.
+# La base de datos PostgreSQL es externa (Neon): el valor de DATABASE_URL se
+# solicita al aplicar el blueprint y debe ser la cadena "pooled" de Neon.
+
+services:
+  - type: web
+    name: hammock-api
+    runtime: docker
+    plan: free
+    region: oregon
+    dockerfilePath: ./apps/api/Dockerfile
+    dockerContext: .
+    healthCheckPath: /v1/health
+    autoDeployTrigger: commit
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_ACCESS_SECRET
+        generateValue: true
+      - key: JWT_REFRESH_SECRET
+        generateValue: true
+      - key: APP_ENCRYPTION_KEY
+        generateValue: true
+      - key: JWT_ACCESS_TTL
+        value: 15m
+      - key: JWT_REFRESH_TTL_DAYS
+        value: "30"
+      - key: WEB_ORIGIN
+        sync: false
+      - key: AI_SERVICE_URL
+        fromService:
+          type: web
+          name: hammock-ai
+          property: hostport
+      - key: REDIS_URL
+        fromService:
+          type: keyvalue
+          name: hammock-redis
+          property: connectionString
+      - key: STORAGE_PROVIDER
+        value: local
+      - key: DEFAULT_ORG_SLUG
+        value: cumbre
+      - key: APP_NAME
+        value: Hammock Productions
+      - key: SWAGGER_ENABLED
+        value: "true"
+
+  - type: web
+    name: hammock-ai
+    runtime: docker
+    plan: free
+    region: oregon
+    dockerfilePath: ./apps/ai/Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    autoDeployTrigger: commit
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      # Opcional: si se agrega un proveedor compatible con OpenAI, define
+      # AI_PROVIDER_BASE_URL, AI_PROVIDER_API_KEY y AI_PROVIDER_MODEL en el
+      # panel de Render. Sin ellas el servicio responde en modo heurístico.
+
+  - type: keyvalue
+    name: hammock-redis
+    plan: free
+    region: oregon
+    maxmemoryPolicy: noeviction

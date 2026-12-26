@@ -51,7 +51,7 @@ async function bootstrap() {
     });
   }
 
-  const port = Number(process.env.API_PORT ?? 4001);
+  const port = Number(process.env.API_PORT ?? process.env.PORT ?? 4001);
   await app.listen(port, '0.0.0.0');
   logger.log(`API disponible en http://localhost:${port}/v1`);
   logger.log(`Swagger en http://localhost:${port}/docs`);
