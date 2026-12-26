@@ -30,9 +30,9 @@
     "secrets": "node scripts/gen-secrets.mjs"
   },
   "devDependencies": {
-    "@playwright/test": "^1.65.2",
-    "concurrently": "^9.1.2",
-    "typescript": "^5.9.3"
+    "@playwright/test": "^1.66.1",
+    "concurrently": "^10.1.0",
+    "typescript": "^7.1.2"
   },
   "engines": {
     "node": ">=20.19.0",
