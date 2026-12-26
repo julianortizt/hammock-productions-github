@@ -1,0 +1,29 @@
+# Dependencias y artefactos locales (se reconstruyen dentro de la imagen)
+node_modules
+**/node_modules
+**/.next
+**/dist
+**/coverage
+*.tsbuildinfo
+
+# Secretos y configuración local
+.env
+.env.*
+!.env.example
+
+# Datos locales, pruebas y ruido
+var
+uploads
+backups
+wmtv_music
+test-results
+playwright-report
+.pytest_cache
+**/__pycache__
+*.pyc
+*.log
+.git
+.github
+apps/ai/.venv
+*.out
+*.err

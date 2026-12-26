@@ -1,0 +1,61 @@
+[
+  {
+    "id": "artist-podcast-001",
+    "name": "Luna Mar",
+    "genre": [
+      "Indie Pop",
+      "Soul"
+    ],
+    "description": "Artista emergente con voz etérea y letras profundas. Ha colaborado en varios podcasts musicales.",
+    "podcastEpisodes": [
+      {
+        "episodeId": "podcast-001",
+        "role": "guest",
+        "status": "published"
+      },
+      {
+        "episodeId": "podcast-002",
+        "role": "host",
+        "status": "published"
+      }
+    ],
+    "socialLinks": {
+      "instagram": "@lunamar_music",
+      "spotify": "spotify.com/artist/lunamar",
+      "youtube": "youtube.com/@lunamar"
+    },
+    "podcastAvailability": true,
+    "equipment": [
+      "Microphone Shure SM7B",
+      "Audio Interface Focusrite Scarlett",
+      "Headphones Sony MDR-7506"
+    ]
+  },
+  {
+    "id": "artist-podcast-002",
+    "name": "Nico Waves",
+    "genre": [
+      "Electronic",
+      "Ambient"
+    ],
+    "description": "Productor musical especializado en beats y texturas sonoras. Experto en podcasts de producción.",
+    "podcastEpisodes": [
+      {
+        "episodeId": "podcast-003",
+        "role": "guest",
+        "status": "published"
+      }
+    ],
+    "socialLinks": {
+      "instagram": "@nicowaves_beats",
+      "spotify": "spotify.com/artist/nicowaves",
+      "youtube": "youtube.com/@nicowaves"
+    },
+    "podcastAvailability": true,
+    "equipment": [
+      "Microphone Rode NT1-A",
+      "Audio Interface Universal Audio Apollo",
+      "Studio Monitors KRK"
+    ]
+  }
+]

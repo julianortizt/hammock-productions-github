@@ -1,0 +1,81 @@
+[
+  {
+    "id": "podcast-001",
+    "title": "Historias del Sur - Episodio 1: Los Orígenes del Blues",
+    "description": "Un viaje a través de las raíces del blues en el sur de Estados Unidos, explorando cómo la música se convirtió en una voz para los marginados.",
+    "host": "Dr. Carmen Rodriguez",
+    "guest": "Various Artists",
+    "duration": 3420,
+    "category": "Podcasts",
+    "tags": [
+      "blues",
+      "historia",
+      "cultura",
+      "documental"
+    ],
+    "image": "https://images.unsplash.com/photo-1478730242898-8b5aefdd6e7d?w=800&h=450&fit=crop",
+    "audioUrl": "https://archive.org/download/blues_history_ep1/episodes/blues_history_ep1.mp3",
+    "transcript": [
+      {
+        "speaker": "host",
+        "text": "Bienvenidos a Historias del Sur. Soy Carmen Rodriguez."
+      },
+      {
+        "speaker": "host",
+        "text": "Hoy exploramos las raíces del blues..."
+      }
+    ]
+  },
+  {
+    "id": "podcast-002",
+    "title": "Mentores Musicales - Episodio 1: De Estudiante a Artista",
+    "description": "Conversaciones íntimas con artistas que han recorrido el camino del estudiante al profesional.",
+    "host": "Alex Rivera",
+    "guest": "Maria Santos, Juan Pablo Torres",
+    "duration": 2850,
+    "category": "Podcasts",
+    "tags": [
+      "mentoría",
+      "carrera",
+      "consejos"
+    ],
+    "image": "https://images.unsplash.com/photo-1593697821252-06913dfb10d9?w=800&h=450&fit=crop",
+    "audioUrl": "https://archive.org/download/mentorship_music_ep1/episodes/mentorship_ep1.mp3",
+    "transcript": [
+      {
+        "speaker": "host",
+        "text": "Hola a todos, bienvenidos a Mentores Musicales."
+      },
+      {
+        "speaker": "guest",
+        "text": "Gracias por tenernos hoy."
+      }
+    ]
+  },
+  {
+    "id": "podcast-003",
+    "title": "Producción en el Estudio - Vol. 1: Fundamentos",
+    "description": "Lecciones esenciales de producción musical para principiantes.",
+    "host": "Elena Martinez",
+    "guest": "Various Artists",
+    "duration": 4200,
+    "category": "Podcasts",
+    "tags": [
+      "producción",
+      "estudio",
+      "educación"
+    ],
+    "image": "https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?w=800&h=450&fit=crop",
+    "audioUrl": "https://archive.org/download/studio_production_ep1/episodes/studio_ep1.mp3",
+    "transcript": [
+      {
+        "speaker": "host",
+        "text": "Bienvenidos a Producción en el Estudio."
+      },
+      {
+        "speaker": "host",
+        "text": "Hoy cubrimos los fundamentos..."
+      }
+    ]
+  }
+]

@@ -1,0 +1,42 @@
+{
+  "name": "hammock-productions",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Plataforma integral de representación, promoción y desarrollo de talentos musicales",
+  "workspaces": [
+    "apps/api",
+    "apps/web",
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run build -w @hammock/security && npm run build -w @hammock/db && npm run build -w @hammock/api && npm run build -w @hammock/web",
+    "dev": "concurrently -n api,web -c blue,magenta \"npm run dev -w @hammock/api\" \"npm run dev -w @hammock/web\"",
+    "start": "node scripts/start.mjs",
+    "start:local": "node scripts/start-local.mjs",
+    "dev:api": "npm run dev -w @hammock/api",
+    "dev:web": "npm run dev -w @hammock/web",
+        "dev:ai": "node scripts/run-python.mjs -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --app-dir apps/ai",
+    "db:generate": "npm run generate -w @hammock/db",
+    "db:migrate": "npm run migrate -w @hammock/db",
+    "db:seed": "npm run seed -w @hammock/db",
+    "db:studio": "npm run studio -w @hammock/db",
+    "test": "npm run test -w @hammock/security && npm run test -w @hammock/api",
+    "test:security": "npm run test -w @hammock/security",
+    "test:api": "npm run test -w @hammock/api",
+        "test:ai": "node scripts/run-python.mjs -m pytest apps/ai/tests -q",
+    "test:e2e": "playwright test",
+    "smoke": "node scripts/smoke.mjs",
+    "typecheck": "npm run typecheck -w @hammock/db && npm run typecheck -w @hammock/api && npm run typecheck -w @hammock/web",
+    "secrets": "node scripts/gen-secrets.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "concurrently": "^9.1.2",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=20.19.0",
+    "npm": ">=9.2.0"
+  }
+}
+
