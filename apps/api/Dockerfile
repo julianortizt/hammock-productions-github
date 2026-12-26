@@ -7,7 +7,7 @@ COPY packages/db/package*.json packages/db/
 COPY packages/security/package*.json packages/security/
 RUN npm ci
 COPY . .
-RUN npm run build -w @hammock/db && npm run build -w @hammock/security && npm run build -w @hammock/api \
+RUN npm run build -w @hammock/security && npm run build -w @hammock/db && npm run build -w @hammock/api \
   && mkdir -p /app/var/uploads && chown -R node:node /app/var
 USER node
 EXPOSE 4001
