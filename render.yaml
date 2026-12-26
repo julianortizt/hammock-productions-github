@@ -1,7 +1,8 @@
 # Blueprint de Render para la API NestJS, el servicio de IA y Redis.
 # La web (Next.js) se despliega en Vercel.
-# La base de datos PostgreSQL es externa (Neon): el valor de DATABASE_URL se
-# solicita al aplicar el blueprint y debe ser la cadena "pooled" de Neon.
+# La base de datos PostgreSQL se crea en Render (hammock-db).
+# Neon es opcional: para usarlo, cambia DATABASE_URL a sync: false y pega la
+# cadena pooled de Neon al aplicar el blueprint.
 
 services:
   - type: web
@@ -17,7 +18,9 @@ services:
       - key: NODE_ENV
         value: production
       - key: DATABASE_URL
-        sync: false
+        fromDatabase:
+          name: hammock-db
+          property: connectionString
       - key: JWT_ACCESS_SECRET
         generateValue: true
       - key: JWT_REFRESH_SECRET
@@ -70,3 +73,11 @@ services:
     plan: free
     region: oregon
     maxmemoryPolicy: noeviction
+
+databases:
+  - name: hammock-db
+    databaseName: hammock
+    user: hammock
+    plan: free
+    region: oregon
+    postgresMajorVersion: "17"
