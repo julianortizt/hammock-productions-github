@@ -73,6 +73,8 @@ services:
     plan: free
     region: oregon
     maxmemoryPolicy: noeviction
+    # Lista vacía: sin acceso público. La API entra por la red interna de Render.
+    ipAllowList: []
 
 databases:
   - name: hammock-db
